@@ -22,7 +22,6 @@ class SignupPage extends StatelessWidget {
               children: [
                 const SizedBox(height: 40),
 
-                // 회원가입 제목
                 const Text(
                   'Clara',
                   style: TextStyle(
@@ -35,7 +34,6 @@ class SignupPage extends StatelessWidget {
 
                 const SizedBox(height: 10),
 
-                // 안내 문구
                 const Text(
                   '가입하고 나만의 클래식 세계를 만들어 보세요',
                   style: TextStyle(

@@ -33,7 +33,6 @@ class StartLogin extends StatelessWidget {
 
               const SizedBox(height: 5),
 
-              // 환영 문구
               const Text(
                 '다시 만나서 반가워요',
                 style: TextStyle(

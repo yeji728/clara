@@ -17,7 +17,7 @@ class Login extends StatelessWidget {
           child: Center(
             child: Column(
               children: [
-                // 상단 여백
+
                 const SizedBox(height: 100),
 
                 // 앱 이름
@@ -34,7 +34,6 @@ class Login extends StatelessWidget {
 
                 const SizedBox(height: 15),
 
-                // 안내 문구
                 const Text(
                   '클래식의 순간을 더 가까이',
                   style: TextStyle(

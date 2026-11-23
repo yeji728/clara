@@ -37,6 +37,7 @@ class SignupPage extends StatelessWidget {
                 const Text(
                   '가입하고 나만의 클래식 세계를 만들어 보세요',
                   style: TextStyle(
+                    fontFamily: 'RIDIBatang',
                     fontSize: 14,
                     color: Colors.grey,
                   ),

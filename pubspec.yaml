@@ -63,10 +63,20 @@ flutter:
   - images/p2.png
   - images/p3.png
   - images/beethoven.png
+  - images/p4.png
+  - images/c1.jpg
   fonts:
     - family: PlayfairDisplay
       fonts:
         - asset: fonts/PlayfairDisplay-VariableFont_wght.ttf
+
+    - family: RIDIBatang
+      fonts:
+        - asset: fonts/RIDIBatang.otf
+
+    - family: NotoSerifKR
+      fonts:
+        - asset: fonts/NotoSerifKR-VariableFont_wght.ttf
   
 
   # An image asset can refer to one or more resolution-specific "variants", see

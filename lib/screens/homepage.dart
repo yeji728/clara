@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'record.dart';
+import 'community.dart';
+import 'profile.dart';
+import 'explore.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -33,13 +37,23 @@ class HomePage extends StatelessWidget {
                       ),
                     ),
 
-                    const CircleAvatar(
-                      radius: 18,
-                      backgroundColor: Color(0xFFD9D9D9),
-                      child: Icon(
-                        Icons.person,
-                        color: Colors.white,
-                        size: 28,
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const ProfilePage(),
+                          ),
+                        );
+                      },
+                      child: const CircleAvatar(
+                        radius: 18,
+                        backgroundColor: Color(0xFFD9D9D9),
+                        child: Icon(
+                          Icons.person,
+                          color: Colors.white,
+                          size: 28,
+                        ),
                       ),
                     ),
                   ],
@@ -104,14 +118,15 @@ class HomePage extends StatelessWidget {
                           children: [
 
                             // 추천 클래식 태그
-                            Center(
+                            Align(
+                              alignment: Alignment.centerLeft,
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 16,
                                   vertical: 7,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFD0A75A),
+                                  color: const Color(0xFFD0A75A).withValues(alpha: 0.8),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: const Text(
@@ -176,13 +191,13 @@ class HomePage extends StatelessWidget {
                             // Listen Now 버튼
                             Center(
                               child: SizedBox(
-                                width: 175,
-                                height: 44,
+                                width: 200,
+                                height: 50,
                                 child: ElevatedButton(
                                   onPressed: () {},
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor:
-                                        const Color(0xFFD0A75A),
+                                        const Color(0xFFD0A75A).withValues(alpha: 0.9),
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(
                                       borderRadius:
@@ -196,14 +211,14 @@ class HomePage extends StatelessWidget {
                                       Text(
                                         'Listen Now',
                                         style: TextStyle(
-                                          fontSize: 14,
+                                          fontSize: 16,
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                       SizedBox(width: 8),
                                       Icon(
                                         Icons.play_arrow,
-                                        size: 17,
+                                        size: 18,
                                       ),
                                     ],
                                   ),
@@ -219,6 +234,73 @@ class HomePage extends StatelessWidget {
               ),
 
               const SizedBox(height: 28),
+
+              // 클래식 용어 사전
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24),
+                child: Row(
+                  children: [
+                    Text(
+                      '클래식 용어 사전',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    ),
+                    SizedBox(width: 6),
+                    Icon(
+                      Icons.menu_book,
+                      color: Color(0xFFD0A75A),
+                      size: 16,
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // 클래식 용어 검색창
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: TextField(
+                  readOnly: true,
+                  onTap: () {
+                    // 추후 클래식 용어 사전 페이지 연결
+                  },
+                  decoration: InputDecoration(
+                    hintText: '클래식 용어를 입력해주세요',
+                    hintStyle: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFFC9B9B9),
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.search,
+                      color: Color(0xFFB99A9A),
+                      size: 20,
+                    ),
+                    filled: true,
+                    fillColor: Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: 14,
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(13),
+                      borderSide: const BorderSide(
+                        color: Color(0xFFF0E8DD),
+                      ),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(13),
+                      borderSide: const BorderSide(
+                        color: Color(0xFF3B1220),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 22),
 
               // 인기 있는 공연 제목
               const Padding(
@@ -262,7 +344,7 @@ class HomePage extends StatelessWidget {
 
                     concertCard(
                       'images/p3.png',
-                      'KBS교향악단 70주년 \n기념 송년음악회',
+                      'KBS교향악단 70주년\n기념 송년음악회',
                       '고양시립합창단',
                       '예술의전당 콘서트홀\n2026.12.24',
                     ),
@@ -279,7 +361,44 @@ class HomePage extends StatelessWidget {
       // 하단 내비게이션
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
-        currentIndex: 0,
+        currentIndex: 2,
+
+        onTap: (index) {
+          //탐색 페이지
+          if (index == 0) {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const ExplorePage(),
+              ),
+            );
+          } else if (index == 1) {
+            //기록 페이지
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const RecordPage(),
+              ),
+            );
+          }  else if (index == 3) {
+              //커뮤니티 페이지
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const CommunityPage(),
+                ),
+              );
+            }
+            else if (index == 4) {
+              //프로필 페이지
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const ProfilePage(),
+                ),
+              );
+            }
+          },
         selectedItemColor: mainColor,
         unselectedItemColor: const Color(0xFFBDBDBD),
         backgroundColor: Colors.white,
@@ -287,16 +406,20 @@ class HomePage extends StatelessWidget {
         unselectedFontSize: 11,
         items: const [
           BottomNavigationBarItem(
-            icon: Icon(Icons.music_note),
-            label: '홈',
-          ),
-          BottomNavigationBarItem(
             icon: Icon(Icons.search),
             label: '탐색',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.folder_outlined),
             label: '기록',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.music_note),
+            label: '홈',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.comment),
+            label: '커뮤니티',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.account_circle_outlined),

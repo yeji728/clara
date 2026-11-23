@@ -37,6 +37,7 @@ class Login extends StatelessWidget {
                 const Text(
                   '클래식의 순간을 더 가까이',
                   style: TextStyle(
+                    fontFamily: 'RIDIBatang',
                     fontSize: 14,
                     color: Colors.white70,
                   ),

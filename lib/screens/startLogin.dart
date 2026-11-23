@@ -36,7 +36,8 @@ class StartLogin extends StatelessWidget {
               const Text(
                 '다시 만나서 반가워요',
                 style: TextStyle(
-                  fontSize: 23,
+                  fontFamily: 'RIDIBatang',
+                  fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
                 ),
@@ -47,6 +48,7 @@ class StartLogin extends StatelessWidget {
               const Text(
                 '로그인하고 나만의 클래식 세계를\n이어보세요',
                 style: TextStyle(
+                  fontFamily: 'RIDIBatang',
                   fontSize: 13,
                   height: 1.4,
                   color: Colors.white70,

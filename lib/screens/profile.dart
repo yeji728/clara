@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'homepage.dart';
 import 'record.dart';
 import 'community.dart';
+import 'explore.dart';
+import 'editProfile.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -22,29 +24,61 @@ class _ProfilePageState extends State<ProfilePage> {
   String selectedCategory = '관심 공연';
   bool notificationEnabled = false;
 
-  // 예시 공연 데이터
-  final Map<int, List<Map<String, String>>> performances = {
-    4: [
-      {'title': '공연명', 'info': '공연장 위치 · 공연 시간'},
-    ],
-    7: [
-      {'title': '공연명', 'info': '공연장 위치 · 공연 시간'},
-    ],
-    11: [
-      {'title': '공연명', 'info': '공연장 위치 · 티켓팅 시간'},
-    ],
-    14: [
-      {'title': '공연명1', 'info': '공연장 위치 · 지참함'},
-      {'title': '공연명2', 'info': '공연장 위치 · 티켓팅 시간'},
-      {'title': '공연명3', 'info': '공연장 위치 · 티켓팅 시간2'},
-    ],
-    20: [
-      {'title': '공연명', 'info': '공연장 위치 · 공연 시간'},
-    ],
-    27: [
-      {'title': '공연명', 'info': '공연장 위치 · 공연 시간'},
-    ],
-  };
+  String nickname = '나예진';
+  String introduction = '클래식과 함께하는 나의 일상';
+
+  // 실제 공연 데이터
+final Map<int, List<Map<String, String>>> performances = {
+  13: [
+    {
+      'title': '사이먼 래틀 & 바이에른 방송교향악단',
+      'info': '예술의전당 콘서트홀',
+    },
+  ],
+
+  14: [
+    {
+      'title': '이서현 바이올린 독주회',
+      'info': '예술의전당 리사이틀홀 · 14:00',
+    },
+    {
+      'title': '베르디 콘서트 오페라',
+      'info': '예술의전당 콘서트홀 · 17:00',
+    },
+    {
+      'title': '인디애나대학교 동문 갈라 콘서트',
+      'info': '예술의전당 IBK챔버홀',
+    },
+  ],
+
+  15: [
+    {
+      'title': '멘델스존, 바흐를 만나다',
+      'info': '예술의전당 IBK챔버홀',
+    },
+  ],
+
+  19: [
+    {
+      'title': '한화생명과 함께하는 11시 콘서트',
+      'info': '예술의전당 콘서트홀 · 11:00',
+    },
+  ],
+
+  25: [
+    {
+      'title': '차이콥스키의 낭만',
+      'info': '예술의전당 콘서트홀',
+    },
+  ],
+
+  27: [
+    {
+      'title': 'KT와 함께하는 마음을 담은 클래식',
+      'info': '예술의전당 콘서트홀 · 11:00',
+    },
+  ],
+};
 
   // 이전 달 / 다음 달
   void changeMonth(int amount) {
@@ -343,7 +377,7 @@ class _ProfilePageState extends State<ProfilePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '나예진',
+                  nickname,
                   style: TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.bold,
@@ -353,9 +387,9 @@ class _ProfilePageState extends State<ProfilePage> {
 
                 const SizedBox(height: 5),
 
-                const Text(
-                  '클래식과 함께하는 나의 일상',
-                  style: TextStyle(
+                Text(
+                  introduction,
+                  style: const TextStyle(
                     fontSize: 11,
                     color: Colors.grey,
                   ),
@@ -365,8 +399,31 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
 
           OutlinedButton(
-            onPressed: () {
-              // 추후 프로필 수정 페이지 연결
+            onPressed: () async {
+              final result =
+                  await Navigator.push<Map<String, String>>(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => EditProfilePage(
+                    nickname: nickname,
+                    introduction: introduction,
+                  ),
+                ),
+              );
+
+              if (result != null && mounted) {
+                setState(() {
+                  nickname = result['nickname'] ?? nickname;
+                  introduction =
+                      result['introduction'] ?? introduction;
+                });
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('프로필이 수정되었습니다.'),
+                  ),
+                );
+              }
             },
             style: OutlinedButton.styleFrom(
               foregroundColor: mainColor,

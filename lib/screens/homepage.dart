@@ -3,6 +3,7 @@ import 'record.dart';
 import 'community.dart';
 import 'profile.dart';
 import 'explore.dart';
+import 'dictionary.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -236,11 +237,11 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 28),
 
               // 클래식 용어 사전
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Row(
                   children: [
-                    Text(
+                    const Text(
                       '클래식 용어 사전',
                       style: TextStyle(
                         fontSize: 16,
@@ -248,11 +249,40 @@ class HomePage extends StatelessWidget {
                         color: Colors.black,
                       ),
                     ),
-                    SizedBox(width: 6),
-                    Icon(
-                      Icons.menu_book,
-                      color: Color(0xFFD0A75A),
-                      size: 16,
+
+                    const SizedBox(width: 6),
+
+                    // 책 아이콘 클릭 시 용어 사전으로 이동
+                    Material(
+                      color: const Color(0xFFF2E9DA),
+                      shape: const CircleBorder(),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        customBorder: const CircleBorder(),
+
+                        // 클릭했을 때 나타나는 색상
+                        splashColor: const Color(0xFFD0A75A).withOpacity(0.4),
+                        highlightColor: const Color(0xFFE3CDA7),
+
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const DictionaryPage(),
+                            ),
+                          );
+                        },
+
+                        child: const SizedBox(
+                          width: 34,
+                          height: 34,
+                          child: Icon(
+                            Icons.menu_book,
+                            color: Color(0xFFD0A75A),
+                            size: 18,
+                          ),
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -264,10 +294,11 @@ class HomePage extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: TextField(
-                  readOnly: true,
-                  onTap: () {
-                    // 추후 클래식 용어 사전 페이지 연결
-                  },
+                  textInputAction: TextInputAction.search,
+                    onSubmitted: (value) {
+                      if (value.trim().isEmpty) return;
+                      print(value);
+                    },
                   decoration: InputDecoration(
                     hintText: '클래식 용어를 입력해주세요',
                     hintStyle: const TextStyle(

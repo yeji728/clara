@@ -3,9 +3,20 @@ import 'record.dart';
 import 'homepage.dart';
 import 'profile.dart';
 import 'explore.dart';
+import 'writeCommunity.dart';
+import 'myCommunity.dart';
 
-class CommunityPage extends StatelessWidget {
+class CommunityPage extends StatefulWidget {
   const CommunityPage({super.key});
+
+  @override
+  State<CommunityPage> createState() =>
+      _CommunityPageState();
+}
+
+class _CommunityPageState extends State<CommunityPage> {
+
+  final List<Map<String, String>> posts = [];
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +43,14 @@ class CommunityPage extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () {
-              // 추후 내 글 보기 페이지 연결
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => MyCommunityPage(
+                    posts: posts,
+                  ),
+                ),
+              );
             },
             child: const Text(
               '내 글 보기',
@@ -52,6 +70,21 @@ class CommunityPage extends StatelessWidget {
           vertical: 12,
         ),
         children: [
+          // 새로 작성한 게시글
+          ...posts.map((post) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: communityCard(
+                context: context,
+                nickname: post['nickname'] ?? '',
+                time: post['time'] ?? '',
+                title: post['title'] ?? '',
+                content: post['content'] ?? '',
+                mainColor: mainColor,
+                goldColor: goldColor,
+              ),
+            );
+          }),
           // 첫 번째 게시글
           communityCard(
             context: context,
@@ -81,9 +114,20 @@ class CommunityPage extends StatelessWidget {
 
       // 글쓰기 버튼
       floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          // 추후 글쓰기 페이지 연결
-        },
+          onPressed: () async {
+            final result = await Navigator.push<Map<String, String>>(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const WriteCommunityPage(),
+              ),
+            );
+
+            if (result != null && mounted) {
+              setState(() {
+                posts.insert(0, result);
+              });
+            }
+          },
         backgroundColor: goldColor,
         foregroundColor: mainColor,
         shape: const CircleBorder(),

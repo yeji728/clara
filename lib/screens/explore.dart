@@ -3,6 +3,7 @@ import 'homepage.dart';
 import 'record.dart';
 import 'community.dart';
 import 'profile.dart';
+import 'concertDetail.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key});
@@ -22,7 +23,7 @@ class _ExplorePageState extends State<ExplorePage> {
   bool showFilters = false;
   String selectedFilter = '전체';
 
-  // 공연 데이터 (시연용)
+  // 공연 데이터
   final List<Map<String, String>> concerts = [
     {
       'day': '24',
@@ -33,6 +34,15 @@ class _ExplorePageState extends State<ExplorePage> {
       'price': 'R석 150,000원',
       'image': 'images/p3.png',
       'category': '합창',
+      'artist': 'KBS교향악단',
+      'duration': '확인 필요',
+      'intermission': '확인 필요',
+      'description': '합창과 오케스트라가 함께하는 송년음악회입니다.',
+      'address': '주소 확인 필요',
+      'program1': '',
+      'program2': '',
+      'tags': '# 합창|# 송년음악회',
+      'mapImage': '',
     },
     {
       'day': '31',
@@ -43,6 +53,15 @@ class _ExplorePageState extends State<ExplorePage> {
       'price': 'R석 60,000원',
       'image': 'images/p1.png',
       'category': '오페라',
+      'artist': '출연진 확인 필요',
+      'duration': '확인 필요',
+      'intermission': '확인 필요',
+      'description': '성남아트센터에서 열리는 송년음악회입니다.',
+      'address': '주소 확인 필요',
+      'program1': '',
+      'program2': '',
+      'tags': '# 송년음악회',
+      'mapImage': '',
     },
     {
       'day': '24',
@@ -53,6 +72,15 @@ class _ExplorePageState extends State<ExplorePage> {
       'price': 'R석120,000원',
       'image': 'images/p2.png',
       'category': '오케스트라',
+      'artist': '출연진 확인 필요',
+      'duration': '확인 필요',
+      'intermission': '확인 필요',
+      'description': '애니메이션 OST를 감상하는 콘서트입니다.',
+      'address': '주소 확인 필요',
+      'program1': '',
+      'program2': '',
+      'tags': '# 애니메이션|# OST',
+      'mapImage': '',
     },
   ];
 
@@ -62,7 +90,30 @@ class _ExplorePageState extends State<ExplorePage> {
     super.dispose();
   }
 
-  // 공연 상세정보 안내
+  void openConcertDetail(Map<String, String> concert) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ConcertDetailPage(
+          title: concert['title'] ?? '',
+          image: concert['image'] ?? '',
+          location: concert['location'] ?? '',
+          price: concert['price'] ?? '',
+          date: concert['date'] ?? "${concert['month'] ?? ''} ${concert['day'] ?? ''}일",
+          artist: concert['artist'] ?? '출연진 확인 필요',
+          duration: concert['duration'] ?? '확인 필요',
+          intermission: concert['intermission'] ?? '확인 필요',
+          description: concert['description'] ?? '공연 소개 준비 중',
+          address: concert['address'] ?? '주소 확인 필요',
+          program1: concert['program1'] ?? '',
+          program2: concert['program2'] ?? '',
+          tags: concert['tags'] ?? '',
+          mapImage: concert['mapImage'] ?? '',
+        ),
+      ),
+    );
+  }
+
   void showConcertDetail(String title) {
     showDialog(
       context: context,
@@ -77,7 +128,7 @@ class _ExplorePageState extends State<ExplorePage> {
             ),
           ),
           content: const Text(
-            '공연 상세정보 화면은 추후 연결할 예정입니다.',
+            '추천 공연 화면입니다.',
           ),
           actions: [
             TextButton(
@@ -468,7 +519,16 @@ class _ExplorePageState extends State<ExplorePage> {
 
                     ElevatedButton(
                       onPressed: () {
-                        showConcertDetail('AI 추천 공연');
+                        openConcertDetail({
+                          'title': '김선욱 베토벤 피아노 소나타 전곡 시리즈 Ⅱ (1.17)',
+                          'location': '예술의전당 콘서트홀',
+                          'image': 'images/p4.png',
+                          'price': '가격 확인 필요',
+                          'date': '1월 17일',
+                          'artist': '피아니스트 김선욱',
+                          'description': '베토벤 피아노 소나타를 감상하는 독주회입니다.',
+                          'tags': '# 베토벤|# 피아노',
+                        });
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: goldColor,
@@ -667,11 +727,7 @@ class _ExplorePageState extends State<ExplorePage> {
                             ),
                           ),
                           GestureDetector(
-                            onTap: () {
-                              showConcertDetail(
-                                concert['title'] ?? '공연 상세',
-                              );
-                            },
+                            onTap: () => openConcertDetail(concert),
                             child: const Text(
                               '상세보기 ›',
                               style: TextStyle(

@@ -1,7 +1,6 @@
 import 'package:clara/screens/signup.dart';
 import 'package:flutter/material.dart';
 import 'homepage.dart';
-import 'startLogin.dart';
 // import 'package:google_fonts/google_fonts.dart';
 
 class Login extends StatelessWidget {

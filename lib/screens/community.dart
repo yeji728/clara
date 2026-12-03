@@ -5,6 +5,7 @@ import 'profile.dart';
 import 'explore.dart';
 import 'writeCommunity.dart';
 import 'myCommunity.dart';
+import 'communityDetail.dart';
 
 class CommunityPage extends StatefulWidget {
   const CommunityPage({super.key});
@@ -17,6 +18,8 @@ class CommunityPage extends StatefulWidget {
 class _CommunityPageState extends State<CommunityPage> {
 
   final List<Map<String, String>> posts = [];
+  final Map<String, bool> likedPosts = {};
+  final Map<String, List<String>> postComments = {};
 
   @override
   Widget build(BuildContext context) {
@@ -215,8 +218,49 @@ class _CommunityPageState extends State<CommunityPage> {
     required Color mainColor,
     required Color goldColor,
   }) {
-    return Container(
-      width: double.infinity,
+    final postKey = '$nickname|$time|$title|$content';
+    final isLiked = likedPosts[postKey] ?? false;
+    final comments = postComments[postKey] ?? [];
+
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CommunityDetailPage(
+              nickname: nickname,
+              time: time,
+              title: title,
+              content: content,
+              imagePath: imagePath,
+
+              // 기존 좋아요 및 댓글 불러오기
+              initialIsLiked: isLiked,
+              initialComments: comments,
+
+              // 좋아요 변경 시 메인 화면 반영
+              onLikeChanged: (value) {
+                if (!mounted) return;
+
+                setState(() {
+                  likedPosts[postKey] = value;
+                });
+              },
+
+              // 댓글 변경 시 메인 화면 반영
+              onCommentsChanged: (value) {
+                if (!mounted) return;
+
+                setState(() {
+                  postComments[postKey] = value;
+                });
+              },
+            ),
+          ),
+        );
+      },
+  child: Container(
+    width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -333,31 +377,51 @@ class _CommunityPageState extends State<CommunityPage> {
           // 좋아요, 댓글, 공유
           Row(
             children: [
-              Icon(
-                Icons.favorite_border,
-                color: goldColor,
-                size: 18,
-              ),
-              const SizedBox(width: 5),
-              const Text(
-                '000+',
-                style: TextStyle(
-                  fontSize: 11,
-                  color: Color(0xFF999999),
+              // 좋아요 버튼
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  setState(() {
+                    likedPosts[postKey] = !isLiked;
+                  });
+                },
+                child: Row(
+                  children: [
+                    Icon(
+                      isLiked
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      color: isLiked
+                          ? const Color(0xFFC14B65)
+                          : goldColor,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      isLiked ? '1' : '0',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Color(0xFF999999),
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
               const SizedBox(width: 15),
 
+              // 댓글 아이콘
               Icon(
                 Icons.chat_bubble_outline,
                 color: goldColor,
                 size: 17,
               ),
+
               const SizedBox(width: 5),
-              const Text(
-                '000+',
-                style: TextStyle(
+
+              Text(
+                '${comments.length}',
+                style: const TextStyle(
                   fontSize: 11,
                   color: Color(0xFF999999),
                 ),
@@ -365,6 +429,7 @@ class _CommunityPageState extends State<CommunityPage> {
 
               const Spacer(),
 
+              // 공유 아이콘
               Icon(
                 Icons.share_outlined,
                 color: goldColor,
@@ -373,6 +438,7 @@ class _CommunityPageState extends State<CommunityPage> {
             ],
           ),
         ],
+      ),
       ),
     );
   }

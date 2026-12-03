@@ -117,16 +117,34 @@ class _ConcertDetailPageState
                         const Spacer(),
 
                         // 좋아요 버튼
-                        circleButton(
-                          isFavorite
-                              ? Icons.favorite
-                              : Icons.favorite_border,
-                          () {
-                            setState(() {
-                              isFavorite = !isFavorite;
-                            });
-                          },
-                        ),
+                      circleButton(
+                        isFavorite
+                            ? Icons.favorite
+                            : Icons.favorite_border,
+                        () {
+                          setState(() {
+                            isFavorite = !isFavorite;
+                          });
+
+                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                isFavorite
+                                    ? '관심 공연으로 등록되었습니다.'
+                                    : '관심 공연이 해제되었습니다.',
+                              ),
+                              backgroundColor: mainColor,
+                              behavior: SnackBarBehavior.floating,
+                              duration: const Duration(seconds: 2),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
 
                         const SizedBox(width: 10),
 
@@ -326,7 +344,9 @@ class _ConcertDetailPageState
           height: 40,
           child: Icon(
             icon,
-            color: mainColor,
+            color: icon == Icons.favorite
+                ? const Color(0xFFC14B65)
+                : mainColor,
             size: 19,
           ),
         ),

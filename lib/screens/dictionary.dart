@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'homepage.dart';
 import 'explore.dart';
 import 'record.dart';
 import 'community.dart';
 import 'profile.dart';
+import 'dictionaryCategory.dart';
+import 'dictionarySearch.dart';
 
 class DictionaryPage extends StatelessWidget {
   const DictionaryPage({super.key});
@@ -61,8 +62,19 @@ class DictionaryPage extends StatelessWidget {
                   color: const Color(0xFFECE3D9),
                 ),
               ),
-              child: const TextField(
-                decoration: InputDecoration(
+              child: TextField(
+                textInputAction: TextInputAction.search,
+                onSubmitted: (value) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => DictionarySearchPage(
+                        initialQuery: value.trim(),
+                      ),
+                    ),
+                  );
+                },
+                decoration: const InputDecoration(
                   hintText: '클래식 용어를 입력해주세요',
                   hintStyle: TextStyle(
                     fontSize: 12,
@@ -99,10 +111,10 @@ class DictionaryPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                categoryItem(Icons.piano, '악기'),
-                categoryItem(Icons.person, '작곡가'),
-                categoryItem(Icons.library_music, '종류'),
-                categoryItem(Icons.account_balance, '시대'),
+                categoryItem(context, Icons.piano, '악기'),
+                categoryItem(context, Icons.person, '작곡가'),
+                categoryItem(context, Icons.library_music, '종류'),
+                categoryItem(context, Icons.account_balance, '시대'),
               ],
             ),
 
@@ -233,42 +245,56 @@ class DictionaryPage extends StatelessWidget {
     );
   }
 
-  // 카테고리 위젯
-  Widget categoryItem(IconData icon, String title) {
-    return Column(
-      children: [
-        Container(
-          width: 58,
-          height: 58,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x08000000),
-                blurRadius: 4,
-                offset: Offset(0, 2),
-              ),
-            ],
+ // 카테고리 위젯
+  Widget categoryItem(
+    BuildContext context,
+    IconData icon,
+    String title,
+  ) {
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DictionaryCategoryPage(
+              category: title,
+            ),
           ),
-          child: Icon(
-            icon,
-            color: goldColor,
-            size: 24,
+        );
+      },
+      child: Column(
+        children: [
+          Container(
+            width: 58,
+            height: 58,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x08000000),
+                  blurRadius: 4,
+                  offset: Offset(0, 2),
+                ),
+              ],
+            ),
+            child: Icon(
+              icon,
+              color: goldColor,
+              size: 24,
+            ),
           ),
-        ),
-
-        const SizedBox(height: 10),
-
-        Text(
-          title,
-          style: const TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            color: mainColor,
+          const SizedBox(height: 10),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: mainColor,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

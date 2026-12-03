@@ -4,6 +4,7 @@ import 'community.dart';
 import 'profile.dart';
 import 'explore.dart';
 import 'dictionary.dart';
+import 'dictionarySearch.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -296,8 +297,14 @@ class HomePage extends StatelessWidget {
                 child: TextField(
                   textInputAction: TextInputAction.search,
                     onSubmitted: (value) {
-                      if (value.trim().isEmpty) return;
-                      print(value);
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => DictionarySearchPage(
+                            initialQuery: value.trim(),
+                          ),
+                        ),
+                      );
                     },
                   decoration: InputDecoration(
                     hintText: '클래식 용어를 입력해주세요',

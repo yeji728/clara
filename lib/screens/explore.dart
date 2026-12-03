@@ -4,6 +4,7 @@ import 'record.dart';
 import 'community.dart';
 import 'profile.dart';
 import 'concertDetail.dart';
+import 'aiRecommendation.dart';
 
 class ExplorePage extends StatefulWidget {
   const ExplorePage({super.key});
@@ -268,7 +269,14 @@ class _ExplorePageState extends State<ExplorePage> {
                 ),
                 TextButton(
                   onPressed: () {
-                    showConcertDetail('AI 추천 공연');
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => AiRecommendationPage(
+                          concerts: concerts,
+                        ),
+                      ),
+                    );
                   },
                   child: const Text(
                     '더 추천받기',

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'homepage.dart';
 import 'record.dart';
 import 'community.dart';
-import 'explore.dart';
 import 'editProfile.dart';
+import 'explore.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
